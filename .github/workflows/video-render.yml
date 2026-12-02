@@ -1,0 +1,72 @@
+name: Video render
+on:
+  push:
+    branches: ['arena/2a298abb-plus2']
+    paths:
+      - '.github/workflows/video-render.yml'
+      - 'video-tools/ci/**'
+      - 'video-tools/render-job.json'
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: 'Onay gelene kadar draft secin'
+        type: choice
+        options: [draft, final]
+        default: draft
+      approval:
+        description: 'Yalniz kullanici taslagi onayladiysa USER_APPROVED yazin'
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: video-${{ github.ref }}-${{ inputs.quality || 'draft' }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      QUALITY: ${{ inputs.quality || 'draft' }}
+      APPROVAL: ${{ inputs.approval || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce approval
+        run: |
+          if [ "$QUALITY" = final ] && [ "$APPROVAL" != USER_APPROVED ]; then
+            echo 'Final render requires user approval'; exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video-tools/opus-motion-library/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install system media dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64
+      - name: Install locked render dependencies
+        working-directory: video-tools/opus-motion-library
+        run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: video-tools/opus-motion-library/node_modules/.remotion
+          key: chrome-${{ runner.os }}-${{ hashFiles('video-tools/opus-motion-library/package-lock.json') }}
+      - name: Install browser
+        working-directory: video-tools/opus-motion-library
+        run: npx remotion browser ensure
+      - name: Render using installed Remotion and Opus workflows
+        run: node video-tools/ci/render.mjs
+      - name: Verify output
+        run: |
+          ffprobe -v error -show_format -show_streams -of json renders/*.mp4 > renders/probe.json
+          ffmpeg -v error -i renders/*.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ env.QUALITY }}-${{ github.run_id }}
+          path: renders/
+          retention-days: 7
+          if-no-files-found: error

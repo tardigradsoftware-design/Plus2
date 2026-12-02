@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+.remotion/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+video-tools/opus-motion-library/out/
+video-tools/opus-motion-library/dist/
+.claude/skills/ghost-editor/library/toolchain/
+renders/
+readiness/
