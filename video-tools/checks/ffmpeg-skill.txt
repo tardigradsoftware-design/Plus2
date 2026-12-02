@@ -1,0 +1,10 @@
+warning: FFmpeg on PATH: a git or vendor build (FFmpeg 6 from libavutil), so its release cannot be matched to the tested 6.x-9.x; the tools run, but their results are not covered by the test suite on this build
+ffmpeg-skill 4.39.0 (this installed copy; re-run `npx ffmpeg-skill` to refresh it -- copies are not updated automatically)
+python 3.11.2; ffmpeg n9.0.2-17-g2a571b6068-20260930; ffprobe N-66595-gc2b38619c0-static
+FFmpeg build license GPL-3.0-or-later
+ok: 95 capabilities available, 0 required missing, 1 optional missing
+missing required: none
+missing optional: external:parakeet
+GPU-backed encoders in this build: 19 (only --hw / FFMPEG_SKILL_HW=1 use one: VideoToolbox on Apple Silicon, h264_nvenc/hevc_nvenc off macOS; names in doctor --json)
+fonts: 'DejaVu Sans' unknown; unknown (no fontconfig) ja zh ko ar he hi bn pa gu ta te kn ml si th lo km my ru el vi; emoji none
+full detail: doctor --json (capability lists, per-tool `usable`, fix hints)

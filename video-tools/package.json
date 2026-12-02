@@ -1,0 +1,17 @@
+{
+  "name": "plus2-video-toolchain",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Runtime tools for the Plus2 video workspace",
+  "dependencies": {
+    "@ffmpeg-installer/linux-x64": "4.1.0",
+    "@ffprobe-installer/linux-x64": "5.2.0",
+    "@remotion/cli": "4.0.548",
+    "@sparticuz/chromium": "^158.0.0",
+    "hyperframes": "0.10.8",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548",
+    "typescript": "5.9.3"
+  }
+}

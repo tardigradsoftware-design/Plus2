@@ -1,0 +1,8 @@
+{
+  "composition": "Motion",
+  "props": {
+    "motion": "blur-in-title",
+    "props": {"title": "RENDER TEST", "subtitle": "GitHub Actions"},
+    "frames": 30
+  }
+}
