@@ -32,3 +32,11 @@ Kontrol: 2026-12-02. Kurulum kullanıcının bilgisayarında değil, bu Arena ç
 ## Üretime geçmeden
 
 `../AGENTS.md` zorunlu workflow seçimini kaydeder. İlgili `SKILL.md` ve script'ler okunacak; önce küçük gerçek render/transkripsiyon testi, sonra üretim yapılacak. Whisper model deposu, fontlar, harici ses/görsel servisleri ve bazı indirme sunucuları mevcut ağ izinleri dışında kalabilir. API anahtarları kaydedilmedi ve ücretli servis çağrısı yapılmadı. Kullanıcıya ait medya harici servise izinsiz gönderilmeyecek.
+
+## GitHub Actions geçişi
+
+Render ve CPU araç/model kurulum-test workflow'ları bu çalışma dalına gönderildi. PR: https://github.com/tardigradsoftware-design/Plus2/pull/1
+
+Varsayılan taslak: uzun kenar 240 px, JPEG 35, H.264 CRF 40, ultrafast. Final yalnızca kullanıcı onayından sonra. npm/browser/model önbellekleri ve eski çalışmayı iptal etme ayarlı.
+
+**Henüz Actions çalışması oluşmadı.** Dal push'undan sonra `gh run list` boş döndü; `gh workflow run video-render.yml --ref arena/2a298abb-plus2` HTTP 404 verdi. Workflow'lar varsayılan dalda yok. Actions yönetim izinleri sorgusu 403; ayar değiştirilmedi. PR varsayılan dala alınmadan/manual dispatch erişimi doğrulanmadan render veya model kurulumu başarılı sayılamaz. GPU runner ve ücretli servis kurulmadı.
